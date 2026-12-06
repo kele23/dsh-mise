@@ -1,14 +1,15 @@
 # Mise environments
 
 [![CI](https://github.com/kele23/dsh-mise/actions/workflows/ci.yml/badge.svg)](https://github.com/kele23/dsh-mise/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dsh-mise-env.svg)](https://www.npmjs.com/package/dsh-mise-env)
 
 A DeepSeek Harness bundle for projects whose toolchains are managed by [mise](https://mise.jdx.dev). It lets the agent inspect a project's `mise.toml`, install the pinned tools (optionally from `mise.lock`), and run commands and tasks inside that environment instead of relying on globally installed runtimes.
 
 ## Install
 
-Clone this repository, then in DeepSeek Harness open **Plugins** > **Add plugin** and select the cloned directory. The bundle adds the three tools globally and a short system-prompt section; it does not add a UI page.
+The bundle is published on npm as [`dsh-mise-env`](https://www.npmjs.com/package/dsh-mise-env). In DeepSeek Harness open **Plugins** > **Add plugin** and enter the package name. To install a checkout instead, clone this repository and select the cloned directory in the same dialog. The bundle adds the three tools globally and a short system-prompt section; it does not add a UI page.
 
-Once the first npm release is published, **Plugins** > **Add plugin** also accepts the package name `dsh-mise-env`. Releases are published from GitHub Actions with npm trusted publishing (OIDC), without a stored npm token; see [RELEASING.md](RELEASING.md).
+Releases are published from GitHub Actions with npm trusted publishing (OIDC), without a stored npm token; see [RELEASING.md](RELEASING.md).
 
 Repository: <https://github.com/kele23/dsh-mise>
 

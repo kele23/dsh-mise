@@ -37,11 +37,14 @@ for (const field of ['name', 'version', 'description', 'license', 'homepage']) {
 const repository = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url
 if (typeof repository !== 'string' || !repository.includes('github.com/kele23/dsh-mise')) fail('package.json repository must point at kele23/dsh-mise')
 if (pkg.name !== 'dsh-mise-env') fail(`unexpected package name "${pkg.name}"`)
-if (pkg.version !== '0.1.0') fail(`unexpected version "${pkg.version}"`)
+if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(pkg.version)) fail(`package.version is not semver: "${pkg.version}"`)
 if (pkg.license !== 'MIT') fail('package.license must be MIT')
 if (pkg.private === true) fail('package.private must be removed for an npm release')
 if (pkg.dsh?.bundle?.patch !== './cordis.patch.yml') fail('dsh.bundle.patch must be ./cordis.patch.yml')
 if (!pkg.engines || typeof pkg.engines.dsh !== 'string') fail('engines.dsh is required')
+if (!Array.isArray(pkg.files) || !pkg.files.some(file => file === 'scripts' || file === 'scripts/check.mjs')) {
+  fail('package.files must include scripts/check.mjs')
+}
 
 const patch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
 if (!patch.includes(`name: ${pkg.name}`)) fail('cordis.patch.yml does not insert the package name')
